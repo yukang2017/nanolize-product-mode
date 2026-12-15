@@ -165,7 +165,7 @@ table.e2e small code{white-space:nowrap}
     <span><b>截止时的提交</b> <code>8c17c052</code></span>
     <span><b>拉取请求的最后一个提交</b> <code>7f265e47</code></span>
     <span><b>拉取请求</b> #108，已标为可评审，CI 在最终提交上全部通过</span>
-    <span><b>数字截至</b> 2026-12-15 00:30 UTC；C++ 影片在最终代码上的运行还在进行（冻结阶段），结束后本页更新</span>
+    <span><b>数字截至</b> 2026-12-15 07:00 UTC；C++ 影片的独立复核正在节点上运行，结束后补上这一格</span>
   </div>
 </header>
 
@@ -173,7 +173,7 @@ table.e2e small code{white-space:nowrap}
   <div class="kpis">
     <div class="kpi"><span class="label">改动的规模</span><span class="value">154 <small>个文件</small></span><span class="note">截止时的提交上：增加 43,176 行，删除 532 行；230 个提交，其中 87 个是合并</span></div>
     <div class="kpi"><span class="label">独立评审</span><span class="value">13 <small>份，191 条发现</small></span><span class="note">其中 65 条是“结果错误”；每一条的裁定和结果都在评审一节</span></div>
-    <div class="kpi"><span class="label">最终一轮真实运行</span><span class="value">5 / 6 <small>已成功，影片进行中</small></span><span class="note">见端到端验证一节</span></div>
+    <div class="kpi"><span class="label">最终一轮真实运行</span><span class="value">6 / 6 <small>成功</small></span><span class="note">见端到端验证一节</span></div>
     <div class="kpi"><span class="label">拉取请求的 CI</span><span class="value">13 / 13 <small>通过（最终提交）</small></span><span class="note">见下面“CI”一条</span></div>
   </div>
 
@@ -182,7 +182,7 @@ table.e2e small code{white-space:nowrap}
     <ul class="plain">
       <li><b>方案做成了，在一个分支、一个拉取请求里。</b>分支是之前的私有仓库的 <code>claude/product-mode</code>，从它的 <code>main</code>（<code>e7d1bfa4</code>，和公开仓库 <code>main</code> 的 <code>406c2eb1</code> 是同一棵树）开出。截止时的提交是 <code>8c17c052</code>，拉取请求的最后一个提交是 <code>7f265e47</code>。拉取请求 #108，已标为可评审，CI 在最终提交上全部通过。公开仓库没有动。这一页里改动的规模都是截止时那个提交上的数字；截止之后又并入了 7 个提交（D30、D31、覆盖提示的一处缺陷、一个测试和相应的文档；18 个文件，增加 571 行、删除 43 行），到最终提交为止一共 154 个文件、增加 43,704 行、删除 532 行。</li>
       <li><b>现在的用法是一条命令。</b><code>$nanolize &lt;文件夹&gt; product=video</code>。没有选择页，没有提交按钮。作业在原版上冻结参考成片，把原版本身当作第 0 个候选，让每个作者在原代码上精简自己的单元，每一层之后和交付之前都渲染整片来比较，只交付每条声明的命令都一致（或在容差之内）的候选。每一步是怎样的，见<a href="#state">修改后的状态</a>。</li>
-      <li><b>最终一轮。</b>最终一轮的六个产物模式运行里，五个已经结束，全部成功：样例工程由 Claude Code 和 Codex 各主持一次，Python 仓库，Node 仓库（三部成片），以及每次渲染都不同的那个仓库（容差模式）；它们的成片都在 nanolize 之外重新渲染复核，与原版一致或在容差之内。C++ 影片的运行还在进行。四个小仓库的普通运行全部成功。 逐次运行的结果和独立复核在<a href="#e2e">端到端验证</a>。</li>
+      <li><b>最终一轮。</b>最终一轮的六个产物模式运行全部成功：样例工程由 Claude Code 和 Codex 各主持一次，Python 仓库，Node 仓库（三部成片），每次渲染都不同的那个仓库（容差模式），以及 C++ 影片（33 个单元全部减小，探针、完整尺寸和两个隐藏宽度都与原版逐字节一致）。前五个的成片都在 nanolize 之外重新渲染复核过，与原版一致或在容差之内；影片的复核正在进行。四个小仓库的普通运行全部成功。 逐次运行的结果和独立复核在<a href="#e2e">端到端验证</a>。</li>
       <li><b>CI。</b>最终提交 <code>7f265e47</code> 上，拉取请求的 13 项检查全部通过（12 个测试分片，Python 3.11 和 3.13 各 6 个，加上发行包检查）；截止时的提交 <code>8c17c052</code> 和此前的三次完整运行也都全部通过。</li>
       <li><b>有一处没有进这一版：片段级的快速核对。</b>评审发现它依靠的“一处改动影响到哪些步骤”这个回答会漏，我定的是它要么保守，要么不用（D25），保守的版本没有赶在收尾之前做完。所以这一版里每一次核对都是小规模命令的整片渲染：结论不受影响，慢一些。见<a href="#limits">限制</a>。</li>
       <li><b>过程中定了 31 件方案没有写到的事</b>，做了 13 份独立评审，真实运行又查出一批测试查不出的问题，最后两件是最终一轮自己查出来的。它们各是什么、怎样处理的，在<a href="#problems">遇到的问题</a>和<a href="#reviews">独立评审</a>两节；新增和改动的每个文件在<a href="#changes">改了什么</a>一节。</li>
@@ -793,7 +793,7 @@ table.e2e small code{white-space:nowrap}
   <p>每一次验证都是一次真实的运行：在计算节点上启动一个主持方智能体，只给它一行调用（<code>$nanolize &lt;目录&gt; product=video unattended=on</code>）和这台集群的几条事实，由它照技能从头做到尾——找渲染命令、试跑、提交、观察作业直到结束。作业里的作者是真实的模型会话。运行结束后，我在 nanolize 之外再做一次独立复核：把原版提交和交付分支各导出到全新的目录，各自运行声明的命令，再比较两边的成片。容差模式的独立复核是把原版渲染三次、交付版本渲染一次，用同一套包络来判断。</p>
 
   <div class="kpis">
-    <div class="kpi"><span class="label">最终一轮的产物模式运行</span><span class="value">5 / 6 <small>成功</small></span><span class="note">5 个已结束，1 个仍在运行</span></div>
+    <div class="kpi"><span class="label">最终一轮的产物模式运行</span><span class="value">6 / 6 <small>成功</small></span><span class="note">6 个已结束</span></div>
     <div class="kpi"><span class="label">独立复核</span><span class="value">5 <small>个已复核</small></span><span class="note">在 nanolize 之外重新渲染原版和交付分支再比较</span></div>
     <div class="kpi"><span class="label">主持方</span><span class="value">2 <small>种</small></span><span class="note">Claude Code 和 Codex 各主持过样例工程的完整运行</span></div>
     <div class="kpi"><span class="label">普通运行（不带产物选项）</span><span class="value">4 / 4 <small>成功</small></span><span class="note">四个小仓库，用来确认普通运行没有被改动</span></div>
@@ -822,10 +822,28 @@ table.e2e small code{white-space:nowrap}
 <tr><td class="id">chatreel（Python）<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>lesson-preview</code> 探针：一致</span><br><span class="nw"><code>lesson</code> 完整：一致</span><br><span class="nw"><code>hidden-1</code> 隐藏：一致</span><br><span class="nw"><code>hidden-2</code> 隐藏：一致</span></td><td>23,861 → 6,354<br><small>保留 26.6%</small><br><small>1 个单元：减小 1</small></td><td>28 分钟</td><td><code>lesson-preview</code> 一致，逐字节相同<br><code>lesson</code> 一致，逐字节相同<br><small>314 个文件改动, 216 行增, 13197 行删</small></td></tr>
 <tr><td class="id">claude-animation-skill（Node）<br><small>Claude Code 主持 · <code>8c17c052</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>money-quest</code> 完整：一致</span><br><span class="nw"><code>claude-game</code> 完整：一致</span><br><span class="nw"><code>claude-balloon</code> 完整：一致</span></td><td>71,647 → 52,148<br><small>保留 72.8%</small><br><small>10 个单元：减小 10</small></td><td>105 分钟</td><td><code>money-quest</code> 一致，逐字节相同<br><code>claude-game</code> 一致，逐字节相同<br><code>claude-balloon</code> 一致，逐字节相同<br><small>51 个文件改动, 602 行增, 2786 行删</small></td></tr>
 <tr><td class="id">每次渲染都不同的 Python 仓库<br><small>Claude Code 主持 · <code>a9741809</code></small></td><td><span class="pill good">成功</span><br><small>容差</small></td><td><span class="nw"><code>advanced-video</code> 完整：容差内</span></td><td>3,191 → 1,592<br><small>保留 49.9%</small><br><small>1 个单元：减小 1</small></td><td>19 分钟</td><td>原版两次渲染不同；交付版本在容差内<br><small>25 个文件改动, 98 行增, 1577 行删</small></td></tr>
-<tr><td class="id">C++ 影片项目<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill plain">进行中</span></td><td>—</td><td>—</td><td>进行中</td><td>—</td></tr>
+<tr><td class="id">C++ 影片项目<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>film-384</code> 探针：一致</span><br><span class="nw"><code>film-2160</code> 完整：一致</span><br><span class="nw"><code>hidden-1</code> 隐藏：一致</span><br><span class="nw"><code>hidden-2</code> 隐藏：一致</span></td><td>757,909 → 632,582<br><small>保留 83.5%</small><br><small>33 个单元：减小 33</small></td><td>469 分钟</td><td>—</td></tr>
       </tbody>
     </table></div>
     <p><small>体积按产物作业自己的尺子：需要集里每个文本文件都计数，两边同一种算法。“作业用时”是作业从提交到结束的时间，不含主持方在阶段 01 的准备。</small></p>
+  </div>
+
+  <div class="panel">
+    <h3>C++ 影片的最终运行，按时间</h3>
+    <p>这是方案页第 1 节分析过的那一类项目：标准流程在它上面冻结了 88.5 分钟，14 个作者重写 93.7 分钟之后第一次比较就编译不过。产物模式在最终代码上的这一次运行，从提交到交付是 7 小时 49 分钟，中间没有一次比较失败。</p>
+    <div class="scroll"><table class="fixed">
+      <colgroup><col style="width:16%"><col style="width:14%"><col style="width:70%"></colgroup>
+      <thead><tr><th>阶段</th><th>用时</th><th>发生了什么</th></tr></thead>
+      <tbody>
+        <tr><td class="id">冻结</td><td>84 分钟</td><td>两条声明的命令（宽 384 的探针，宽 2160 的完整尺寸）和两个隐藏宽度，各在原版上渲染两次；每次都在全新的导出里先构建再渲染，第一次带跟踪。两次渲染是同一部成片，按完全相同来比。跟踪到渲染读过 251 个文件里的 211 个</td></tr>
+        <tr><td class="id">第 0 个候选</td><td>38 分钟</td><td>需要集（212 个文件）本身当作第一个候选，在四条命令上都与原版一致</td></tr>
+        <tr><td class="id">覆盖提示</td><td>5 分钟</td><td>原版用探针命令再渲染一次：9 个文件里有 157 个函数没有运行过，作为提示交给各自单元的作者</td></tr>
+        <tr><td class="id">第一层</td><td>96 分钟 + 5 分钟</td><td>13 个作者（每次 8 个并行）精简共用的文件和启动、构建脚本；合并之后探针成片一致</td></tr>
+        <tr><td class="id">第二层</td><td>200 分钟 + 4 分钟</td><td>20 个作者精简各个场景程序自己的源码（超过 72,000 token 的五个场景各拆成两份）；合并之后探针成片一致</td></tr>
+        <tr><td class="id">最终比较</td><td>30 分钟</td><td>完整尺寸和两个隐藏宽度都与原版一致，文件字节也相同；交付</td></tr>
+      </tbody>
+    </table></div>
+    <p>结果：33 个单元全部减小，没有一个被退回；需要集 757,909 → 632,582 token（保留 83.5%）。这和方案页说在前面的代价一致：成片逐位一致限制了能化简到什么程度，这个项目里能去掉的主要是渲染用不到的代码。按 token 数减得最多的是一个由多个程序共用的单元（56,900 → 12,227）；启动和构建脚本那个单元从 12,508 减到 1,913。</p>
   </div>
 
   <div class="panel">
