@@ -165,7 +165,7 @@ table.e2e small code{white-space:nowrap}
     <span><b>截止时的提交</b> <code>8c17c052</code></span>
     <span><b>拉取请求的最后一个提交</b> <code>7f265e47</code></span>
     <span><b>拉取请求</b> #108，已标为可评审，CI 在最终提交上全部通过</span>
-    <span><b>数字截至</b> 2026-12-15 07:00 UTC；C++ 影片的独立复核正在节点上运行，结束后补上这一格</span>
+    <span><b>数字截至</b> 2026-12-15 07:40 UTC，最终一轮的运行和独立复核全部结束之后</span>
   </div>
 </header>
 
@@ -182,7 +182,7 @@ table.e2e small code{white-space:nowrap}
     <ul class="plain">
       <li><b>方案做成了，在一个分支、一个拉取请求里。</b>分支是之前的私有仓库的 <code>claude/product-mode</code>，从它的 <code>main</code>（<code>e7d1bfa4</code>，和公开仓库 <code>main</code> 的 <code>406c2eb1</code> 是同一棵树）开出。截止时的提交是 <code>8c17c052</code>，拉取请求的最后一个提交是 <code>7f265e47</code>。拉取请求 #108，已标为可评审，CI 在最终提交上全部通过。公开仓库没有动。这一页里改动的规模都是截止时那个提交上的数字；截止之后又并入了 7 个提交（D30、D31、覆盖提示的一处缺陷、一个测试和相应的文档；18 个文件，增加 571 行、删除 43 行），到最终提交为止一共 154 个文件、增加 43,704 行、删除 532 行。</li>
       <li><b>现在的用法是一条命令。</b><code>$nanolize &lt;文件夹&gt; product=video</code>。没有选择页，没有提交按钮。作业在原版上冻结参考成片，把原版本身当作第 0 个候选，让每个作者在原代码上精简自己的单元，每一层之后和交付之前都渲染整片来比较，只交付每条声明的命令都一致（或在容差之内）的候选。每一步是怎样的，见<a href="#state">修改后的状态</a>。</li>
-      <li><b>最终一轮。</b>最终一轮的六个产物模式运行全部成功：样例工程由 Claude Code 和 Codex 各主持一次，Python 仓库，Node 仓库（三部成片），每次渲染都不同的那个仓库（容差模式），以及 C++ 影片（33 个单元全部减小，探针、完整尺寸和两个隐藏宽度都与原版逐字节一致）。前五个的成片都在 nanolize 之外重新渲染复核过，与原版一致或在容差之内；影片的复核正在进行。四个小仓库的普通运行全部成功。 逐次运行的结果和独立复核在<a href="#e2e">端到端验证</a>。</li>
+      <li><b>最终一轮。</b>最终一轮的六个产物模式运行全部成功：样例工程由 Claude Code 和 Codex 各主持一次，Python 仓库，Node 仓库（三部成片），每次渲染都不同的那个仓库（容差模式），以及 C++ 影片（33 个单元全部减小，探针、完整尺寸和两个隐藏宽度都与原版逐字节一致）。六个交付的成片都在 nanolize 之外重新渲染复核过：五个与原版逐字节一致，容差那个在容差之内；样例工程和 C++ 影片还各在我自选的、作业没有声明也没有抽到的宽度上复核过，同样逐字节一致。四个小仓库的普通运行全部成功。 逐次运行的结果和独立复核在<a href="#e2e">端到端验证</a>。</li>
       <li><b>CI。</b>最终提交 <code>7f265e47</code> 上，拉取请求的 13 项检查全部通过（12 个测试分片，Python 3.11 和 3.13 各 6 个，加上发行包检查）；截止时的提交 <code>8c17c052</code> 和此前的三次完整运行也都全部通过。</li>
       <li><b>有一处没有进这一版：片段级的快速核对。</b>评审发现它依靠的“一处改动影响到哪些步骤”这个回答会漏，我定的是它要么保守，要么不用（D25），保守的版本没有赶在收尾之前做完。所以这一版里每一次核对都是小规模命令的整片渲染：结论不受影响，慢一些。见<a href="#limits">限制</a>。</li>
       <li><b>过程中定了 31 件方案没有写到的事</b>，做了 13 份独立评审，真实运行又查出一批测试查不出的问题，最后两件是最终一轮自己查出来的。它们各是什么、怎样处理的，在<a href="#problems">遇到的问题</a>和<a href="#reviews">独立评审</a>两节；新增和改动的每个文件在<a href="#changes">改了什么</a>一节。</li>
@@ -794,7 +794,7 @@ table.e2e small code{white-space:nowrap}
 
   <div class="kpis">
     <div class="kpi"><span class="label">最终一轮的产物模式运行</span><span class="value">6 / 6 <small>成功</small></span><span class="note">6 个已结束</span></div>
-    <div class="kpi"><span class="label">独立复核</span><span class="value">5 <small>个已复核</small></span><span class="note">在 nanolize 之外重新渲染原版和交付分支再比较</span></div>
+    <div class="kpi"><span class="label">独立复核</span><span class="value">6 <small>个已复核</small></span><span class="note">在 nanolize 之外重新渲染原版和交付分支再比较</span></div>
     <div class="kpi"><span class="label">主持方</span><span class="value">2 <small>种</small></span><span class="note">Claude Code 和 Codex 各主持过样例工程的完整运行</span></div>
     <div class="kpi"><span class="label">普通运行（不带产物选项）</span><span class="value">4 / 4 <small>成功</small></span><span class="note">四个小仓库，用来确认普通运行没有被改动</span></div>
   </div>
@@ -822,7 +822,7 @@ table.e2e small code{white-space:nowrap}
 <tr><td class="id">chatreel（Python）<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>lesson-preview</code> 探针：一致</span><br><span class="nw"><code>lesson</code> 完整：一致</span><br><span class="nw"><code>hidden-1</code> 隐藏：一致</span><br><span class="nw"><code>hidden-2</code> 隐藏：一致</span></td><td>23,861 → 6,354<br><small>保留 26.6%</small><br><small>1 个单元：减小 1</small></td><td>28 分钟</td><td><code>lesson-preview</code> 一致，逐字节相同<br><code>lesson</code> 一致，逐字节相同<br><small>314 个文件改动, 216 行增, 13197 行删</small></td></tr>
 <tr><td class="id">claude-animation-skill（Node）<br><small>Claude Code 主持 · <code>8c17c052</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>money-quest</code> 完整：一致</span><br><span class="nw"><code>claude-game</code> 完整：一致</span><br><span class="nw"><code>claude-balloon</code> 完整：一致</span></td><td>71,647 → 52,148<br><small>保留 72.8%</small><br><small>10 个单元：减小 10</small></td><td>105 分钟</td><td><code>money-quest</code> 一致，逐字节相同<br><code>claude-game</code> 一致，逐字节相同<br><code>claude-balloon</code> 一致，逐字节相同<br><small>51 个文件改动, 602 行增, 2786 行删</small></td></tr>
 <tr><td class="id">每次渲染都不同的 Python 仓库<br><small>Claude Code 主持 · <code>a9741809</code></small></td><td><span class="pill good">成功</span><br><small>容差</small></td><td><span class="nw"><code>advanced-video</code> 完整：容差内</span></td><td>3,191 → 1,592<br><small>保留 49.9%</small><br><small>1 个单元：减小 1</small></td><td>19 分钟</td><td>原版两次渲染不同；交付版本在容差内<br><small>25 个文件改动, 98 行增, 1577 行删</small></td></tr>
-<tr><td class="id">C++ 影片项目<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>film-384</code> 探针：一致</span><br><span class="nw"><code>film-2160</code> 完整：一致</span><br><span class="nw"><code>hidden-1</code> 隐藏：一致</span><br><span class="nw"><code>hidden-2</code> 隐藏：一致</span></td><td>757,909 → 632,582<br><small>保留 83.5%</small><br><small>33 个单元：减小 33</small></td><td>469 分钟</td><td>—</td></tr>
+<tr><td class="id">C++ 影片项目<br><small>Claude Code 主持 · <code>56e0f9cd</code></small></td><td><span class="pill good">成功</span><br><small>完全相同</small></td><td><span class="nw"><code>film-384</code> 探针：一致</span><br><span class="nw"><code>film-2160</code> 完整：一致</span><br><span class="nw"><code>hidden-1</code> 隐藏：一致</span><br><span class="nw"><code>hidden-2</code> 隐藏：一致</span></td><td>757,909 → 632,582<br><small>保留 83.5%</small><br><small>33 个单元：减小 33</small></td><td>469 分钟</td><td><code>film-384</code> 一致，逐字节相同<br><code>film-2160</code> 一致，逐字节相同<br><code>width-640</code> 一致，逐字节相同<br>其中 <code>width-640</code> 是我自选的宽度：作业没有声明它，也没有抽到它<br><small>234 个文件改动, 3215 行增, 11449 行删</small></td></tr>
       </tbody>
     </table></div>
     <p><small>体积按产物作业自己的尺子：需要集里每个文本文件都计数，两边同一种算法。“作业用时”是作业从提交到结束的时间，不含主持方在阶段 01 的准备。</small></p>
@@ -1002,7 +1002,7 @@ table.e2e small code{white-space:nowrap}
   <div class="panel">
     <h3>3. 花费</h3>
     <ul class="plain">
-      <li><b>每条命令、每次渲染各有自己的导出和构建</b>（D20）。这挡住了一类错误的参考，代价是时间。那部 C++ 影片项目声明了两条命令，作业另抽了两个隐藏的宽度，冻结用了大约 91 分钟：384 宽 5 分钟，2160 宽 12 分钟，两个隐藏宽度 11 和 16 分钟，各渲染两次。同一个项目更早的一次运行，在“每条命令一个导出”和隐藏取值之前，冻结两条命令各两次用了 29 分钟。</li>
+      <li><b>每条命令、每次渲染各有自己的导出和构建</b>（D20）。这挡住了一类错误的参考，代价是时间。那部 C++ 影片项目声明了两条命令，作业另抽了两个隐藏的宽度，冻结用了大约 91 分钟：384 宽 5 分钟，2160 宽 12 分钟，两个隐藏宽度 11 和 16 分钟，各渲染两次。这是开发中途的一次运行；最终一轮那一次抽到的是另外两个宽度，冻结用了 84 分钟，整个作业从提交到交付 7 小时 49 分钟，其中两层作者的工作约 5 小时，其余是渲染和比较。同一个项目更早的一次运行，在“每条命令一个导出”和隐藏取值之前，冻结两条命令各两次用了 29 分钟。</li>
       <li><b>渲染是一批接一批送出的</b>，不是同时。</li>
       <li><b>试跑渲染每一条声明的命令</b>（D27）：各一次，其中一条两次。没有小规模形式、有几部成片的仓库，试跑就是几次全尺寸渲染。</li>
       <li><b>覆盖率提示再多一次小规模渲染</b>；合并相同的文件再多一次，成片变了的话还有二分的几次。容差模式下，落在容差之外的命令在同一次比较里多渲染一次（D31）。</li>
